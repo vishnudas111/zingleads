@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zingleads &mdash; Turn Traffic Into Revenue</title>
-  <meta name="description" content="Speed-to-lead systems and SEO that convert your existing traffic into paying clients. No extra ad spend, no new hires.">
+  <meta name="description" content="Speed-to-lead systems that convert your existing traffic into paying clients. No extra ad spend, no new hires.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -209,10 +209,10 @@
 
     /* ── PROBLEM ───────────────────────── */
     .problem { padding: 128px 0; }
-    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .problem-inner { max-width: 720px; margin: 0 auto; text-align: center; }
     .problem h2 { font-size: clamp(34px, 4vw, 52px); margin-bottom: 22px; }
     .problem-copy { color: var(--muted-l); line-height: 1.8; margin-bottom: 18px; }
-    .pain-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .pain-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; text-align: left; }
     .pain-item {
       display: flex; align-items: flex-start; gap: 12px;
       padding: 14px 16px;
@@ -237,6 +237,25 @@
       line-height: 1; letter-spacing: -0.04em; margin-bottom: 10px;
     }
     .big-desc { font-size: 15px; color: var(--muted-l); line-height: 1.65; }
+
+    /* ── TYPEWRITER ────────────────────── */
+    .typewriter-wrap {
+      display: block;
+      min-height: 1.1em;
+    }
+    .typewriter-text {
+      font-style: italic; color: var(--accent);
+    }
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px; height: 0.85em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: middle;
+      border-radius: 1px;
+      animation: cursorBlink 0.75s step-end infinite;
+    }
+    @keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
 
     /* ── SERVICES ──────────────────────── */
     .services { padding: 128px 0; }
@@ -315,7 +334,7 @@
     .step p   { font-size: 14px; color: var(--muted-l); line-height: 1.72; }
 
     /* ── METRICS ───────────────────────── */
-    .metrics { padding: 128px 0; }
+    .metrics { padding: 0; }
     .metrics-head { text-align: center; margin-bottom: 60px; }
     .metrics-head h2 { font-size: clamp(34px, 4vw, 52px); margin-bottom: 14px; }
     .metrics-head p  { color: var(--muted-l); font-size: 17px; max-width: 460px; margin: 0 auto; }
@@ -335,7 +354,7 @@
     .cta-sec { padding: 128px 0; }
     .cta-box {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 28px; padding: 90px 80px;
+      border-radius: 28px; padding: 120px 100px;
       text-align: center; position: relative; overflow: hidden;
     }
     .cta-box::before {
@@ -364,6 +383,28 @@
     .foot-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 180ms ease; }
     .foot-links a:hover { color: var(--text); }
     .foot-copy { font-size: 13px; color: var(--muted); }
+
+    /* ── BRIDGE ────────────────────────── */
+    .bridge-sec {
+      padding: 0 0 80px;
+    }
+    .bridge-inner {
+      position: relative;
+      padding: 40px 52px;
+    }
+    .bridge-text {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+    @media (max-width: 768px) {
+      .bridge-inner { padding: 28px 28px 28px 32px; }
+      .bridge-sec { padding: 0 0 60px; }
+    }
 
     /* ── ANIMATIONS ────────────────────── */
     @keyframes fadeUp   { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
@@ -433,10 +474,10 @@
         </div>
         <h1>
           Turn Clicks Into Clients.<br>
-          <em>Predictably. Profitably.</em>
+          <span class="typewriter-wrap"><em class="typewriter-text" id="tw-text"></em><span class="typewriter-cursor" id="tw-cursor"></span></span>
         </h1>
         <p class="hero-sub">
-          We help businesses rank higher, respond faster, and convert more of their existing traffic into booked customers.
+          Optimise sales funnel to capture, qualify and convert more leads into deals with the existing online traffic
         </p>
         <div class="hero-actions">
           <a href="#" class="btn btn-cta btn-cta-lg" onclick="Calendly.initPopupWidget({url:'https://calendly.com/vishnudasvu111/strategy-call'}); return false;">
@@ -450,77 +491,65 @@
       </div>
     </div>
 
-    <!-- Floating stat cards -->
-    <div class="stats-float">
-      <div class="stat-card">
-        <div class="stat-n" style="color:var(--accent)">5 sec</div>
-        <div class="stat-l">Avg lead response time</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-n" style="color:var(--gold)">3x</div>
-        <div class="stat-l">Avg conversion uplift</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-n" style="color:var(--text)">60d</div>
-        <div class="stat-l">To first SEO results</div>
-      </div>
-    </div>
   </section>
 
   <!-- PROBLEM ────────────────────────── -->
   <section class="problem">
     <div class="wrap">
-      <div class="problem-grid">
-        <div>
-          <div class="stag">The Problem</div>
-          <h2>The leads exist.<br>You're just not<br>capturing them.</h2>
-          <p class="problem-copy">Most businesses lose 70-80% of potential clients before they ever get a chance to speak with them. The follow-up is too slow, the search visibility is too low, or both.</p>
-          <p class="problem-copy">You don't need more ad spend. You need a system that works with what you already have.</p>
-          <div class="pain-list">
-            <div class="pain-item reveal">
-              <svg class="pain-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.4"/>
-                <path d="M9 5v4M9 12v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              <span class="pain-txt">Leads go cold because follow-up takes too long</span>
-            </div>
-            <div class="pain-item reveal d1">
-              <svg class="pain-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.4"/>
-                <path d="M9 5v4M9 12v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              <span class="pain-txt">Competitors outrank you for searches your customers make every day</span>
-            </div>
-            <div class="pain-item reveal d2">
-              <svg class="pain-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.4"/>
-                <path d="M9 5v4M9 12v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              <span class="pain-txt">Ad spend increases, but ROI keeps shrinking</span>
-            </div>
+      <div class="problem-inner">
+        <div class="stag" style="justify-content:center">The Problem</div>
+        <h2>Most Leads Don’t Disappear.<br>They Just Never Get A Response Fast Enough.</h2>
+        <p class="problem-copy">Every minute of delay in response lowers the chance of converting a lead into a paying customer.</p>
+        <p class="problem-copy">While your team is busy, unavailable, or responding manually, potential customers move on to competitors who reply first.</p>
+        <div class="pain-list">
+          <div class="pain-item reveal">
+            <svg class="pain-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M9 5v4M9 12v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="pain-txt">New leads go cold before anyone follows up</span>
           </div>
-        </div>
-        <div class="big-stats reveal">
-          <div class="big-card">
-            <div class="big-num" style="color:var(--accent)">78%</div>
-            <div class="big-desc">of sales go to the first company that responds. Most businesses take 47+ hours to follow up.</div>
+          <div class="pain-item reveal d1">
+            <svg class="pain-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M9 5v4M9 12v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="pain-txt">Website visitors leave without ever reaching to CRM</span>
           </div>
-          <div class="big-card gold">
-            <div class="big-num" style="color:var(--gold)">68%</div>
-            <div class="big-desc">of online experiences begin with a search engine. If you're not on page one, you're invisible.</div>
+          <div class="pain-item reveal d2">
+            <svg class="pain-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M9 5v4M9 12v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="pain-txt">Ad spend increases, but ROI keeps shrinking</span>
+          </div>
+          <div class="pain-item reveal d3">
+            <svg class="pain-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M9 5v4M9 12v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="pain-txt">Missed after-hours prospects turn into missed revenue</span>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- BRIDGE ─────────────────────────── -->
+  <!-- <section class="bridge-sec">
+    <div class="wrap">
+      <div class="bridge-inner reveal">
+        <p class="bridge-text">We help you capture and engage leads instantly through AI&#8209;powered automated follow&#8209;up and intelligent website chat assistant - without increasing ad spend or hiring more staff.</p>
+      </div>
+    </div>
+  </section> -->
 
   <!-- SERVICES ───────────────────────── -->
   <section class="services" id="services">
     <div class="wrap">
       <div class="services-head reveal">
         <div class="stag">What We Do</div>
-        <h2>Two services.<br>One goal: <em>growth.</em></h2>
-        <p>Every engagement is built around moving the needle on revenue, not vanity metrics.</p>
+        <h2>Two Systems.<br>One goal: <em>growth.</em></h2>
       </div>
       <div class="svc-grid">
 
@@ -533,11 +562,11 @@
             </svg>
           </div>
           <h3>Speed to Lead System</h3>
-          <p>Contact a new lead within 5 seconds, not 5 hours. We build automated follow-up systems that engage prospects the moment they're ready to buy, without adding to your team's workload.</p>
+          <p>Contact every inbound lead within 1 minute. Automated follow-up system that engage prospects the moment they're ready to buy, without adding to your team's workload.</p>
           <ul class="feat-list" aria-label="Features">
             <li class="feat">
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5L5.5 11L13 4" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Instant lead notification and routing
+              Instant lead engagement and qualification
             </li>
             <li class="feat">
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5L5.5 11L13 4" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -545,7 +574,7 @@
             </li>
             <li class="feat">
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5L5.5 11L13 4" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              CRM integration and pipeline visibility
+              High-intent leads populated in CRM without lifting a finger   
             </li>
             <li class="feat">
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5L5.5 11L13 4" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -564,24 +593,24 @@
               <path d="M10 7v3M10 10h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </div>
-          <h3>SEO Optimisation</h3>
-          <p>Rank for the searches that matter and bring in leads on autopilot. We handle technical, on-page, and content strategy so you show up where your customers are already looking.</p>
+          <h3>Website Chat Agent</h3>
+          <p>AI-powered vitual sales assistant engages visitors instantly, qualifies leads automatically, and helps turn more website traffic into customers 24/7</p>
           <ul class="feat-list" aria-label="Features">
-            <li class="feat feat-highlight">
+            <li class="feat">
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5L5.5 11L13 4" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              High-converting website design
+              Engage visitors on your site in real time
             </li>
             <li class="feat">
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5L5.5 11L13 4" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Full technical SEO audit and implementation
+              Capture and qualify leads automatically, 24/7
             </li>
             <li class="feat">
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5L5.5 11L13 4" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Keyword research aligned to buyer intent
+              Instant notification and sales routing
             </li>
             <li class="feat">
               <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M2 7.5L5.5 11L13 4" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              AI readiness to dominate your local market
+              Reduce missed opportunities from after-hours traffic
             </li>
           </ul>
         </div>
@@ -621,29 +650,6 @@
   <!-- METRICS ────────────────────────── -->
   <section class="metrics" id="results">
     <div class="wrap">
-      <div class="metrics-head reveal">
-        <div class="stag">By the Numbers</div>
-        <h2>Results that speak plainly.</h2>
-        <p>Benchmarks from systems and campaigns we run for our clients.</p>
-      </div>
-      <div class="m-grid reveal">
-        <div class="m-cell">
-          <div class="m-val" style="color:var(--accent)">5 sec</div>
-          <div class="m-lbl">Lead response time</div>
-        </div>
-        <div class="m-cell">
-          <div class="m-val" style="color:var(--gold)">3.4x</div>
-          <div class="m-lbl">Avg conversion increase</div>
-        </div>
-        <div class="m-cell">
-          <div class="m-val" style="color:var(--text)">90d</div>
-          <div class="m-lbl">To first SEO results</div>
-        </div>
-        <div class="m-cell">
-          <div class="m-val" style="color:var(--accent)">Zero</div>
-          <div class="m-lbl">Extra headcount needed</div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -653,16 +659,16 @@
       <div class="cta-box reveal">
         <div class="stag" style="justify-content:center">Get Started</div>
         <h2>Ready to stop leaving<br><em>leads on the table?</em></h2>
-        <p>Book a free 30-minute strategy call. We'll review your setup and identify exactly where the growth is hiding.</p>
+        <p>We’ll show you where leads are slipping through the cracks. And how to capture and convert them automatically.</p>
         <div class="cta-actions">
           <a href="#" class="btn btn-cta btn-cta-lg" onclick="Calendly.initPopupWidget({url:'https://calendly.com/vishnudasvu111/strategy-call'}); return false;">
-            Book Your Free Call
+            Book Free Strategy Call
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
               <path d="M2.5 7.5H12.5M12.5 7.5L8.5 3.5M12.5 7.5L8.5 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </div>
-        <p class="cta-note">No commitment. No sales pressure. Just a straight conversation.</p>
+
       </div>
     </div>
   </section>
@@ -683,6 +689,44 @@
   </footer>
 
   <script>
+    // Typewriter
+    (function() {
+      const phrases = [
+        'Without More Ad Spend',
+        'Without Hiring More Staff',
+        'On Autopilot'
+      ];
+      const el = document.getElementById('tw-text');
+      const cursor = document.getElementById('tw-cursor');
+      let pi = 0, ci = 0, deleting = false;
+      const TYPE_SPEED = 55, DELETE_SPEED = 30, PAUSE_FULL = 2000, PAUSE_EMPTY = 400;
+
+      function tick() {
+        const phrase = phrases[pi];
+        if (!deleting) {
+          el.textContent = phrase.slice(0, ci + 1);
+          ci++;
+          if (ci === phrase.length) {
+            deleting = true;
+            setTimeout(tick, PAUSE_FULL);
+            return;
+          }
+          setTimeout(tick, TYPE_SPEED);
+        } else {
+          el.textContent = phrase.slice(0, ci - 1);
+          ci--;
+          if (ci === 0) {
+            deleting = false;
+            pi = (pi + 1) % phrases.length;
+            setTimeout(tick, PAUSE_EMPTY);
+            return;
+          }
+          setTimeout(tick, DELETE_SPEED);
+        }
+      }
+      setTimeout(tick, 800);
+    })();
+
     // Nav scroll
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
@@ -696,6 +740,8 @@
     }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
     revEls.forEach(el => obs.observe(el));
   </script>
+
+
 
 </body>
 </html>
